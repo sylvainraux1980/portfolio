@@ -324,6 +324,7 @@
       document.documentElement.classList.add('contact-ouvert');
       joindre.hidden = false;
       ev.setAttribute('aria-expanded', 'true');
+      document.dispatchEvent(new Event('holo:start'));   // le portrait se dessine
       vibre();
       if (window.Sons) Sons.jouer('scan', { volume: 0.5, echo: true });   // un son de transfert, un peu alien
       var y = joindre.getBoundingClientRect().top + window.scrollY - 40;
