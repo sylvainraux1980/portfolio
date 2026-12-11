@@ -103,6 +103,22 @@
     ctx.restore();
   }
 
+  // 15 secondes après l'explosion sans que le visiteur touche à rien : retour tout en haut et rechargement (pas de compte à rebours visible)
+  function armerRecharge() {
+    var minuteur;
+    var relancer = function () {
+      clearTimeout(minuteur);
+      minuteur = setTimeout(function () {
+        window.scrollTo(0, 0);
+        location.reload();
+      }, 15000);
+    };
+    ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown', 'scroll'].forEach(function (ev) {
+      window.addEventListener(ev, relancer, { passive: true });
+    });
+    relancer();
+  }
+
   function boucle(now) {
     if (depart === null) depart = now;
     var t = (now - depart) / 1000;
@@ -119,7 +135,7 @@
         setTimeout(function () { aller('auto'); }, 1500);      // recalage final, au cas où la page aurait bougé
       }
       if (t - boom < 1.8) { exploser(t); requestAnimationFrame(boucle); }
-      else { ctx.clearRect(0, 0, W, H); parti = true; cv.parentNode.classList.add('parti'); }
+      else { ctx.clearRect(0, 0, W, H); parti = true; cv.parentNode.classList.add('parti'); armerRecharge(); }
       return;
     }
     dessiner(t);
