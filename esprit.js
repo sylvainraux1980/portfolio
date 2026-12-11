@@ -186,7 +186,7 @@
   var suivez = document.querySelector('#hero .sc-p');
   // Écran « Mardi, 19 h » : le temps de lire (même calcul que les scènes, + 2,6 s d'apparition du texte), puis elle s'en va
   var heroMots = (document.querySelector('#hero .wrap') || { textContent: '' }).textContent.trim().split(/\s+/).length;
-  var heroDuree = ((heroMots / 3.3 + 2.5) * 0.6 + 2.6) * 1000, guideDebut = 0;
+  var heroDuree = 4500, guideDebut = 0;      // le texte est entièrement là 5 s après le toucher ; la lumière part 1 s plus tard
   var invite = document.querySelector('.start-invite');
   if (invite) {
     var texte = invite.textContent;
@@ -250,8 +250,8 @@
       var r = suivez ? suivez.getBoundingClientRect() : null;
       cible = r ? { x: W * 0.5 + Math.sin(now / 1300) * 40, y: Math.min(r.bottom + 70, H - 60) + Math.sin(now / 700) * 6 } : { x: W * 0.5, y: H * 0.8 };
       vmax = 90;
-      if (window.scrollY > 80 || !r || r.bottom < 0) { mode = 'compagnon'; prochainChoix = now + 1500; }
-      else if (now - guideDebut > heroDuree) partir(null, murmure());
+      if (!r || r.bottom < 0) { mode = 'compagnon'; prochainChoix = now + 1500; }
+      else if (window.scrollY > 80 || now - guideDebut > heroDuree) partir(null, murmure());   // le visiteur a déjà bougé : elle part tout de suite, elle ne reste jamais là à attendre
     } else if (mode === 'descente' && ici) {
       // un perchoir est déjà à l'écran (par exemple après « Je veux mon site ») : elle y va tout de suite
       attendEnBas = false;
