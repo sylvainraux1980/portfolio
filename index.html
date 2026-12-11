@@ -183,6 +183,11 @@
         .badge-dev { display: inline-block; background: var(--cyan); color: var(--dark); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 999px; margin-bottom: 0.8rem; }
         .work-card .card-img-wrapper { max-height: 340px; }
         #code .row > [class*="col-"] > .work-card { height: 100%; margin-bottom: 0; }
+        #code .work-card { display: flex; flex-direction: column; }
+        #code .work-card .card-img-wrapper { height: 300px; max-height: 300px; flex-shrink: 0; }
+        #code .work-card .card-img-wrapper img { object-fit: cover; object-position: top center; }
+        #code .work-card .card-body { flex: 1; display: flex; flex-direction: column; }
+        #code .work-card .card-body .btn-center { margin-top: auto; padding-top: 0.8rem; }
 
         /* TABLES */
         .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
