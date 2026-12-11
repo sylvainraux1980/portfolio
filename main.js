@@ -40,8 +40,8 @@
         } else if (n.nodeType === 1) decouper(n);
       });
     };
-    var debut = 1;
-    Array.prototype.forEach.call(document.querySelectorAll('#hero .hero-t'), function (el) {
+    var debut = 4.2;
+    Array.prototype.forEach.call(document.querySelectorAll('#hero p.hero-t'), function (el) {
       i = 0; decouper(el);
       el.classList.add('mots');
       el.style.setProperty('--d', debut + 's');
