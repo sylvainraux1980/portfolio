@@ -21,7 +21,7 @@
   }).filter(function (tr) { return tr.len >= 130; });      // moins de détails : on garde les traits qui comptent
 
   var depart = null, vu = false;
-  var petit = window.matchMedia('(max-width:768px)').matches;     // sur téléphone : le portrait explose à la fin
+  var petit = true;     // sur téléphone : le portrait explose à la fin
   var T_BOOM = DUREE_DESSIN + 0.2, DUREE_BOOM = 1.7, boom = null, parti = false;
   var grains = [];
   function preparerGrains() {
