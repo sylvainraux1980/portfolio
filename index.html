@@ -11,9 +11,9 @@
             --dark: #0a0b0f;
             --dark-alt: #12141c;
             --dark-card: #1a1d2a;
-            --cyan: #22d3ee;
-            --blue: #3b82f6;
-            --teal: #14b8a6;
+            --cyan: #c8e600;
+            --blue: #c8e600;
+            --teal: #c8e600;
             --text: #c9cdd4;
             --text-light: #e5e7eb;
             --text-muted: #6b7280;
@@ -39,7 +39,7 @@
             min-height: 100vh;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             text-align: center; position: relative;
-            background: radial-gradient(ellipse at 50% 0%, rgba(34,211,238,0.08) 0%, transparent 60%), var(--dark);
+            background: radial-gradient(ellipse at 50% 0%, rgba(200,230,0,0.08) 0%, transparent 60%), var(--dark);
             padding: 2rem;
         }
         .hero-tagline {
@@ -89,7 +89,7 @@
             border-radius: 12px; overflow: hidden; margin-bottom: 2rem;
             transition: transform 0.4s var(--transition), border-color 0.4s;
         }
-        .work-card:hover { transform: translateY(-4px); border-color: rgba(34,211,238,0.2); }
+        .work-card:hover { transform: translateY(-4px); border-color: rgba(200,230,0,0.2); }
         .work-card .card-body { padding: 1.5rem; }
         .work-card .card-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.4rem; }
         .work-card .card-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
@@ -195,16 +195,16 @@
             padding: 0.6rem 0.5rem; vertical-align: top; color: var(--text);
         }
         .planning-table .row-objectif { font-weight: 500; color: var(--cyan); }
-        .planning-table .row-objectif td { background: rgba(34,211,238,0.05); }
+        .planning-table .row-objectif td { background: rgba(200,230,0,0.05); }
         .planning-table .row-content td { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
-        .planning-table .row-canal td { background: rgba(20,184,166,0.05); font-size: 0.7rem; color: var(--teal); }
+        .planning-table .row-canal td { background: rgba(200,230,0,0.05); font-size: 0.7rem; color: var(--teal); }
 
         .strategy-table {
             width: 100%; border-collapse: separate; border-spacing: 2px;
             font-size: 0.8rem; min-width: 600px;
         }
         .strategy-table th {
-            background: var(--blue); color: var(--white); padding: 0.8rem;
+            background: var(--blue); color: var(--dark); padding: 0.8rem;
             text-align: center; font-weight: 600; border-radius: 6px 6px 0 0;
             font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase;
         }
@@ -239,7 +239,7 @@
             background: var(--cyan); color: var(--dark); border: none; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s;
-            z-index: 999; box-shadow: 0 4px 16px rgba(34,211,238,0.3);
+            z-index: 999; box-shadow: 0 4px 16px rgba(200,230,0,0.3);
         }
         .scroll-top.visible { opacity: 1; visibility: visible; }
         .scroll-top:hover { transform: translateY(-3px); }
@@ -255,7 +255,7 @@
             background: rgba(255,255,255,0.15); border: none; cursor: pointer;
             transition: all 0.3s; position: relative;
         }
-        .nav-dot.active { background: var(--cyan); box-shadow: 0 0 8px rgba(34,211,238,0.5); }
+        .nav-dot.active { background: var(--cyan); box-shadow: 0 0 8px rgba(200,230,0,0.5); }
         .nav-dot::after {
             content: attr(data-label); position: absolute; right: 20px; top: 50%;
             transform: translateY(-50%); white-space: nowrap; font-size: 0.7rem;
