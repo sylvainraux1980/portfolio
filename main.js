@@ -107,7 +107,7 @@
     if (i === 0) {
       Sons.jouer('vibration', { volume: 0.45, delai: 0.25 });
       setTimeout(function () { vibre(90); }, 250);
-    } else if (i === 7) {
+    } else if (i === 8) {
       Sons.troisCoups({ delai: 0.3, volume: 0.6 });
     } else {
       Sons.souffle(0.25);
