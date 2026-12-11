@@ -222,23 +222,23 @@ window.Sons = (function () {
     }
   }
 
-  // Disparition du portrait : rien d'explosif, un souffle grave qui s'ouvre puis quelques notes cristallines qui s'éteignent
+  // Disparition du portrait : un souffle qui se gonfle à l'envers (l'aigu descend vers le grave), puis deux notes graves qui s'éteignent
   function mystere() {
     if (!ctx || !bruit) return;
-    var t = ctx.currentTime + 0.02;
+    var t = ctx.currentTime + 0.05;
     var s = ctx.createBufferSource(); s.buffer = bruit;
-    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
-    bp.frequency.setValueAtTime(260, t); bp.frequency.exponentialRampToValueAtTime(1500, t + 1.4);
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+    bp.frequency.setValueAtTime(2800, t); bp.frequency.exponentialRampToValueAtTime(220, t + 1.1);
     var g = ctx.createGain();
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16, t + 0.35); g.gain.linearRampToValueAtTime(0, t + 1.6);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.17, t + 0.99); g.gain.linearRampToValueAtTime(0, t + 1.1);
     s.connect(bp); bp.connect(g); g.connect(maitre); g.connect(echo);
-    s.start(t, Math.random()); s.stop(t + 1.7);
-    [[196, 0], [293.66, 0.07], [1174.66, 0.18], [1567.98, 0.34], [2349.3, 0.52]].forEach(function (n, k) {
-      var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = n[0];
-      var e = ctx.createGain(), v = (k < 2 ? 0.07 : 0.028), d = n[1] + t;
-      e.gain.setValueAtTime(0, d); e.gain.linearRampToValueAtTime(v, d + 0.12); e.gain.setTargetAtTime(0, d + 0.2, 0.45);
+    s.start(t, Math.random()); s.stop(t + 1.2);
+    [[174.6, 0.1, 0.5], [349.2, 0.04, 0.7]].forEach(function (n) {
+      var d = t + 1.05, o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = n[0];
+      var e = ctx.createGain();
+      e.gain.setValueAtTime(0, d); e.gain.linearRampToValueAtTime(n[1], d + 0.01); e.gain.setTargetAtTime(0, d + 0.02, n[2]);
       o.connect(e); e.connect(maitre); e.connect(echo);
-      o.start(d); o.stop(d + 2.4);
+      o.start(d); o.stop(d + n[2] * 8 + 0.1);
     });
   }
 
