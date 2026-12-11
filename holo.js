@@ -47,10 +47,10 @@
 
     if (window.Sons) {
       [0.05, 1.0, 1.8].forEach(function (d) {
-        setTimeout(function () { if (Sons.murmure) Sons.murmure({ volume: 0.55, pan: (Math.random() - 0.5) * 1.2 }); }, d * 1000);
+        setTimeout(function () { if (Sons.murmure) Sons.murmure({ volume: 0.4, pan: (Math.random() - 0.5) * 1.2 }); }, d * 1000);
       });
       [0.05, 0.8, 1.6].forEach(function (d) {
-        setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 0.8 }); }, d * 1000);
+        setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 0.3 }); }, d * 1000);
       });
       setTimeout(function () {
         if (Sons.mystere) Sons.mystere();

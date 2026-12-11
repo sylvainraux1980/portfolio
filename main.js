@@ -363,7 +363,7 @@
       ev.setAttribute('aria-expanded', 'true');
       document.dispatchEvent(new Event('holo:start'));     // la lumière fonce vers l'écran et explose
       vibre();
-      if (window.Sons) Sons.jouer('scan', { volume: 0.5, echo: true });   // un son de transfert, un peu alien
+      if (window.Sons) Sons.jouer('scan', { volume: 0.3, echo: true });   // un son de transfert, un peu alien
     });
   }
 
