@@ -4,7 +4,7 @@
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var R = Math.random;
   var VERT = '200,230,0', CLAIR = '245,255,170';
-  var T_VOL = 2.5, T_BOOM = 2.6, T_FIN = 3.9;      // fin du vol, explosion, fin de l'effet (secondes)
+  var T_VOL = 1.7, T_BOOM = 1.75, T_FIN = 3.0;      // fin du vol, explosion, fin de l'effet (secondes)
   var lance = false;
 
   function ouvrir() { document.dispatchEvent(new Event('orbe:ouvre')); }
@@ -46,10 +46,10 @@
     if (esprit) esprit.style.opacity = '0';           // la vraie lumière cède la place à celle-ci
 
     if (window.Sons) {
-      [0.05, 1.0, 1.8].forEach(function (d) {
+      [0.05, 0.7, 1.3].forEach(function (d) {
         setTimeout(function () { if (Sons.murmure) Sons.murmure({ volume: 0.4, pan: (Math.random() - 0.5) * 1.2 }); }, d * 1000);
       });
-      [0.05, 0.8, 1.6].forEach(function (d) {
+      [0.05, 0.6, 1.2].forEach(function (d) {
         setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 0.3 }); }, d * 1000);
       });
       setTimeout(function () {
@@ -88,7 +88,7 @@
       var t = (now - depart) / 1000;
       ctx.clearRect(0, 0, W, H);
       if (t < T_BOOM) {
-        var p = Math.min(1, t / T_VOL), e = p * p * p;                    // part doucement, fonce à la fin
+        var p = Math.min(1, t / T_VOL), e = p * p * p * p;                    // part doucement, fonce à la fin
         var agit = (6 + 60 * p) * (0.4 + 0.6 * Math.sin(t * 17) * Math.sin(t * 5.3));
         var x = x0 + (cx - x0) * (1 - Math.pow(1 - p, 2)) + Math.sin(t * 11) * agit + Math.sin(t * 23) * agit * 0.4;
         var y = y0 + (cy - y0) * (1 - Math.pow(1 - p, 2)) + Math.cos(t * 13) * agit + Math.cos(t * 29) * agit * 0.4;
