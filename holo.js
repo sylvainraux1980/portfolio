@@ -9,7 +9,7 @@
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var R = Math.random;
   var VERT = '200,230,0';
-  var DUREE_DESSIN = 2;        // secondes pour que tout le portrait se dessine
+  var DUREE_DESSIN = 3;        // secondes pour que tout le portrait se dessine
 
   // Chaque tracé : points, longueur, moment de départ (de haut en bas, avec un peu de désordre), durée
   var traces = HOLO.p.map(function (flat) {
@@ -135,11 +135,11 @@
     if (calme) { dessiner(DUREE_DESSIN + 1); return; }
     // Pendant que le portrait se dessine : des chuchotements et des grésillements de glitch
     if (window.Sons) {
-      [0.05, 0.8, 1.5].forEach(function (d) {
+      [0.05, 1.2, 2.3].forEach(function (d) {
         setTimeout(function () { if (Sons.murmure) Sons.murmure({ volume: 0.55, pan: (Math.random() - 0.5) * 1.2 }); }, d * 1000);
       });
-      [0.05, 0.7, 1.35].forEach(function (d) {
-        setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 1.6 }); }, d * 1000);
+      [0.05, 1.0, 2.0].forEach(function (d) {
+        setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 0.8 }); }, d * 1000);
       });
     }
     requestAnimationFrame(boucle);
