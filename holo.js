@@ -9,17 +9,21 @@
 
   function ouvrir() { document.dispatchEvent(new Event('orbe:ouvre')); }
 
-  // 15 secondes sans que le visiteur touche à rien : retour tout en haut et rechargement (pas de compte à rebours visible)
+  // La page ne se recharge plus qu'à la fin de la musique, au moment où elle reboucle, et seulement si personne n'a rien touché depuis 15 secondes
   function armerRecharge() {
-    var minuteur;
-    var relancer = function () {
-      clearTimeout(minuteur);
-      minuteur = setTimeout(function () { window.scrollTo(0, 0); location.reload(); }, 15000);
-    };
+    var derniere = Date.now();
     ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown', 'scroll'].forEach(function (ev) {
-      window.addEventListener(ev, relancer, { passive: true });
+      window.addEventListener(ev, function () { derniere = Date.now(); }, { passive: true });
     });
-    relancer();
+    var planifier = function () {
+      var d = window.Sons && Sons.avantBoucle ? Sons.avantBoucle('musique') : null;
+      if (d == null) return;                                   // pas de musique : on ne recharge jamais
+      setTimeout(function () {
+        if (Date.now() - derniere > 15000) { window.scrollTo(0, 0); location.reload(); }
+        else planifier();                                      // quelqu'un est là : on attend le prochain tour de la musique
+      }, Math.max(0, d * 1000 - 150));
+    };
+    planifier();
   }
 
   document.addEventListener('holo:start', function () {
@@ -54,7 +58,7 @@
       });
       setTimeout(function () {
         if (Sons.mystere) Sons.mystere();
-        if (Sons.jouer) Sons.jouer('parlons-en', { volume: 0.45, delai: 0.8 });
+        if (Sons.jouer) Sons.jouer('parlons-en', { volume: 0.25, delai: 0.8 });
       }, T_BOOM * 1000);
     }
 

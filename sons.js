@@ -480,7 +480,7 @@ window.Sons = (function () {
       s.connect(g);
       g.connect(maitre);
       s.start();
-      boucles[nom] = { s: s, g: g };
+      boucles[nom] = { s: s, g: g, t0: t, debut: v.debutBoucle || 0 };
     } else if (!v.actif && b) {
       b.g.gain.cancelScheduledValues(t);
       b.g.gain.setValueAtTime(b.g.gain.value, t);
@@ -488,6 +488,16 @@ window.Sons = (function () {
       b.s.stop(t + 1.3);
       delete boucles[nom];
     }
+  }
+
+  // Secondes avant que la musique ne reboucle (null si elle ne joue pas) : sert à recharger la page au bon moment
+  function avantBoucle(nom) {
+    var b = boucles[nom];
+    if (!ctx || !b || !tampons[nom]) return null;
+    var D = tampons[nom].duration, ecoule = ctx.currentTime - b.t0;
+    if (ecoule < D) return D - ecoule;
+    var cycle = D - b.debut;
+    return cycle - ((ecoule - D) % cycle);
   }
 
   // Bouton pour couper le son, choix mémorisé
@@ -530,5 +540,5 @@ window.Sons = (function () {
     }, { passive: true });
   });
 
-  return { deverrouiller: deverrouiller, jouer: jouer, boucle: boucle, eclosion: eclosion, souffle: souffle, murmure: murmure, mystere: mystere, ambiance: ambiance, coeur: coeur, gresille: gresille, numerotation: numerotation, troisCoups: troisCoups };
+  return { deverrouiller: deverrouiller, jouer: jouer, boucle: boucle, eclosion: eclosion, souffle: souffle, murmure: murmure, mystere: mystere, ambiance: ambiance, coeur: coeur, gresille: gresille, numerotation: numerotation, troisCoups: troisCoups, avantBoucle: avantBoucle };
 })();
