@@ -136,14 +136,6 @@ html.attend-toucher,html.attend-toucher body{cursor:pointer}
 #start:focus-visible ~ #hero .start-orb{outline:2px solid var(--texte);outline-offset:4px}
 
 /* Bouton pour couper le son, à gauche de la flèche */
-.son{position:fixed;right:88px;bottom:24px;z-index:10;width:52px;height:52px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(221,245,66,0.45);background:rgba(7,10,6,0.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cyan);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
-#start:checked ~ .son{opacity:1;visibility:visible;transition:opacity .6s ease 3s}
-.son:hover{color:#FFFFFF;border-color:var(--cyan)}
-.son:focus-visible{outline:2px solid var(--texte);outline-offset:4px}
-.son .coupe{display:none}
-.son[aria-pressed="true"] .coupe{display:block}
-.son[aria-pressed="true"] .ondes{display:none}
-@media (max-width:640px){.son{right:76px;bottom:16px}}
 
 /* Tant qu'on n'a pas touché la lumière, le reste de la page est caché */
 #start:not(:checked) ~ section:not(#hero),#start:not(:checked) ~ footer{display:none}
@@ -336,8 +328,6 @@ html.histoire-lancee .sortie{opacity:0;visibility:hidden;pointer-events:none;tra
 
 /* ---------- Corrections téléphone ---------- */
 .choix{align-items:center;text-align:center}
-.son{transition:opacity .6s ease,visibility 0s linear 0s}
-html:not(.en-haut) .son{opacity:0!important;visibility:hidden!important;pointer-events:none}
 @media (max-width:640px){
   #hero .sc-h1{font-size:27px;line-height:1.2;letter-spacing:-0.025em}
   #hero .sc-p{font-size:16px}
@@ -351,3 +341,8 @@ html:not(.en-haut) .son{opacity:0!important;visibility:hidden!important;pointer-
   .ev-perche{width:130px;height:130px}
 }
 .holo.parti{opacity:0;transition:opacity .4s ease}
+
+/* Retours à la ligne sur téléphone */
+.mob{display:none}.nb{white-space:nowrap}
+.signature a{white-space:nowrap}
+@media (max-width:640px){.mob{display:inline}.signature a{display:inline-block}}
