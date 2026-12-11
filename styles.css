@@ -331,3 +331,21 @@ html.histoire-lancee .sortie{opacity:0;visibility:hidden;pointer-events:none;tra
 .holo::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(7,10,6,0.55) 0 1px,transparent 1px 3px);animation:balayage 7s linear infinite;mix-blend-mode:multiply}
 @keyframes balayage{to{background-position:0 60px}}
 @media (prefers-reduced-motion:reduce){.holo::after{animation:none}}
+
+/* ---------- Corrections téléphone ---------- */
+.choix{align-items:center;text-align:center}
+.son{transition:opacity .6s ease,visibility 0s linear 0s}
+html:not(.en-haut) .son{opacity:0!important;visibility:hidden!important;pointer-events:none}
+@media (max-width:640px){
+  #hero .sc-h1{font-size:27px;line-height:1.2;letter-spacing:-0.025em}
+  #hero .sc-p{font-size:16px}
+  .scene .wrap{padding-top:56px}
+  .scene .wrap:has(.preuve){padding-bottom:230px}
+  .preuve{gap:8px;margin-top:18px}
+  .preuve-lien{font-size:13px;padding:8px 14px}
+  .ev-scene{padding:48px 24px 72px;gap:18px}
+  .ev-phrase.sc-h.xl{font-size:27px;line-height:1.18}
+  .ev-t{font-size:26px}
+  .ev-perche{width:130px;height:130px}
+}
+.holo.parti{opacity:0;transition:opacity .4s ease}

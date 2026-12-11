@@ -17,6 +17,9 @@
     W = toile.clientWidth; Hc = toile.clientHeight;
     toile.width = W * dpr; toile.height = Hc * dpr;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // sur téléphone, la toile est étroite : battements plus rapprochés et tracé plus lent, pour qu'on en entende plusieurs
+    ECART = W < 640 ? 130 : 250;
+    VITESSE = W < 640 ? 150 : 300;
   }
   window.addEventListener('resize', taille);
   taille();
@@ -49,7 +52,7 @@
     var auMilieu = rs.top < mid && rs.bottom > mid;
     if (auMilieu && !audible) depuis = now;
     audible = auMilieu;
-    if (!calme && audible && window.Sons && now - depuis > 2600) {
+    if (!calme && audible && window.Sons && now - depuis > 1300) {
       var k1 = Math.floor(precedente / ECART), k2 = Math.floor(tete / ECART);   // les pics sont à x = ECART, 2 ECART…
       if (tete >= precedente && k2 > k1 && tete <= W) Sons.coeur({ volume: 0.9 });
     }

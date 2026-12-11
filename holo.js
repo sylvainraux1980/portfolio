@@ -21,12 +21,47 @@
   });
 
   var depart = null, vu = false;
+  var petit = window.matchMedia('(max-width:768px)').matches;     // sur téléphone : le portrait explose à la fin
+  var T_BOOM = DUREE_DESSIN + 2.2, DUREE_BOOM = 1.7, boom = null, parti = false;
+  var grains = [];
+  function preparerGrains() {
+    traces.forEach(function (tr) {
+      for (var i = 0; i < tr.pts.length; i += 2) {
+        var x = tr.pts[i][0], y = tr.pts[i][1];
+        var ang = Math.atan2(y - H * 0.45, x - W / 2) + (R() - 0.5) * 1.1;
+        var v = 90 + R() * 330;
+        grains.push({ x: x, y: y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 40, vie: 0.8 + R() * 0.9, r: 0.8 + R() * 1.6 });
+      }
+    });
+  }
 
   function pointA(tr, d) {                       // point du tracé à la distance d
     var c = tr.cum, i = 1;
     while (i < c.length - 1 && c[i] < d) i++;
     var a = tr.pts[i - 1], b = tr.pts[i], k = (d - c[i - 1]) / Math.max(1e-6, c[i] - c[i - 1]);
     return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  }
+
+  function exploser(t) {
+    ctx.clearRect(0, 0, W, H);
+    var e = t - boom;
+    ctx.save();
+    var flash = Math.max(0, 1 - e / 0.35);
+    if (flash > 0) {
+      var g0 = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, 260);
+      g0.addColorStop(0, 'rgba(245,255,170,' + (0.8 * flash) + ')'); g0.addColorStop(1, 'rgba(' + VERT + ',0)');
+      ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.shadowColor = 'rgba(' + VERT + ',0.9)'; ctx.shadowBlur = 8;
+    grains.forEach(function (p) {
+      var a = 1 - e / p.vie;
+      if (a <= 0) return;
+      var k = 1 - Math.exp(-e * 2.2);                 // la poussée ralentit
+      ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(' + (R() < 0.15 ? '245,255,170' : VERT) + ',1)';
+      ctx.beginPath(); ctx.arc(p.x + p.vx * k * 0.45, p.y + p.vy * k * 0.45 + 40 * e * e, p.r, 0, 6.2832); ctx.fill();
+    });
+    ctx.restore();
   }
 
   function dessiner(t) {
@@ -70,8 +105,20 @@
 
   function boucle(now) {
     if (depart === null) depart = now;
-    dessiner((now - depart) / 1000);
-    if (!calme || (now - depart) < 200) requestAnimationFrame(boucle);
+    var t = (now - depart) / 1000;
+    if (petit && !calme && t > T_BOOM) {
+      if (boom === null) {
+        boom = t; preparerGrains();
+        if (window.Sons && Sons.souffle) Sons.souffle(0.5);
+        // l'écran descend tout en bas : « Parlons-en », le CV, le téléphone, l'e-mail
+        setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }, 650);
+      }
+      if (t - boom < 1.8) { exploser(t); requestAnimationFrame(boucle); }
+      else { ctx.clearRect(0, 0, W, H); parti = true; cv.parentNode.classList.add('parti'); }
+      return;
+    }
+    dessiner(t);
+    if (!calme || t < 0.2) requestAnimationFrame(boucle);
   }
 
   // Lancement : quand le visiteur touche la petite lumière finale (main.js envoie l'événement)

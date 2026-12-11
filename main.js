@@ -213,7 +213,8 @@
       var texte = (sc.querySelector('.sc-h') || {}).textContent + ' ' + (sc.querySelector('.sc-p') || {}).textContent;
       var mots = texte.split(/\s+/).filter(Boolean).length;
       var duree = Math.round((mots / 3.3 + 2.5) * 0.3 * 10) / 10;
-      if (sc.querySelector('.recherche')) duree = Math.max(duree, 9);   // la scène de la requête attend que tout soit tapé
+      if (sc.querySelector('.recherche')) duree = Math.max(duree, 9);
+      if (sc.querySelector('.ecg')) duree = Math.max(duree, 8);          // la scène du cœur : le temps d'entendre plusieurs battements   // la scène de la requête attend que tout soit tapé
       verrou = { scene: sc, limite: limiteDe(sc) };
       sc.style.setProperty('--lecture', duree + 's');
       sc.classList.add('lecture');
@@ -330,6 +331,15 @@
       var y = joindre.getBoundingClientRect().top + window.scrollY - 40;
       window.scrollTo({ top: y, behavior: calme ? 'auto' : 'smooth' });
     });
+  }
+
+  // ---------- Bouton du son : visible seulement tout en haut de la page ----------
+  var racine = document.documentElement;
+  racine.classList.add('en-haut');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      racine.classList.toggle('en-haut', entries[0].intersectionRatio > 0.2);
+    }, { threshold: [0, 0.2, 0.5] }).observe(hero);
   }
 
   // ---------- Flèche pour remonter ----------
