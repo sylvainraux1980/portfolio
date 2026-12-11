@@ -1,117 +1,20 @@
-// Hologramme : le portrait de Sylvain se dessine en direct, puis respire.
-// Les tracés (contours détectés sur la photo) sont dans HOLO ; aucune image n'est publiée, seulement des lignes.
+// Fin de l'histoire : la petite lumière s'excite, grossit en fonçant vers l'écran, puis explose.
+// Dessous, la zone de contact apparaît (événement « orbe:ouvre » écouté par main.js).
 (function () {
-  var HOLO = {"w":600,"h":675,"p":[[186,611,198,674,186,612],[187,586,184,590,182,588,174,588,182,588,184,592,191,597,194,588,192,595,189,596,184,591,188,587],[415,530,410,545,388,571,375,582,344,614,337,618,280,668,276,674,338,618,345,614,376,582,388,572,410,546,415,531],[395,521,372,571,350,602,358,593,373,570,395,522],[253,495,247,497,240,496,241,497,236,501,213,507,236,501,241,497,257,495,260,500,260,497,254,495],[139,491,138,492,139,491,148,497,159,500,174,496,237,496,174,496,159,500,148,497,140,491],[172,485,163,489,172,485,185,488,211,485,237,491,249,491,237,491,211,485,194,486,190,488,173,485],[190,471,187,475,183,476,189,473,197,479,210,479,225,483,228,482,232,485,250,488,229,483,229,476,228,481,225,483,210,479,197,479,189,472],[216,468,221,473,222,471,229,473,234,471,245,473,256,483,252,477,245,473,238,471,230,473,225,471,221,472,217,468],[177,466,177,468,181,467,183,469,174,479,169,479,153,486,152,488,155,492,159,493,164,491,157,493,152,488,169,479,175,479,183,473,182,470,184,469,182,467,178,467],[170,463,166,470,157,473,144,483,139,482,134,488,136,493,134,488,140,482,144,483,143,489,146,482,160,472,167,470,171,463],[406,441,406,462,403,480,406,462,406,442],[200,426,188,431,185,434,186,438,189,438,191,441,190,440,194,436,199,434,210,435,213,433,210,435,199,434,190,439,185,436,189,431,200,426,208,426,213,429,213,431,215,430,215,432,219,432,211,427,201,426],[232,418,234,423,233,432,222,443,214,437,219,442,224,442,233,433,234,423,232,419],[427,364,418,388,427,365],[419,364,403,394,407,390,411,377,419,365],[424,342,419,348,414,361,411,360,411,352,409,348,404,351,405,352,409,349,411,355,406,357,410,356,411,361,415,361,417,353,424,343],[452,341,433,355,437,355,436,357,439,370,436,353,450,342,453,342],[127,331,121,337,119,347,115,351,118,350,121,337,129,331,131,333,131,340,137,348,143,349,153,345,159,334,165,338,161,343,159,343,162,343,164,339,166,339,158,332,159,333,154,344,142,349,138,348,133,343,131,339,131,332,128,332],[245,330,239,335,244,332,252,337,257,337,272,343,268,347,262,345,256,347,260,345,268,347,272,345,271,341,253,337,244,331],[132,324,117,331,106,340,107,342,105,344,107,342,106,341,118,331,132,324,149,325,169,334,153,326,133,324],[222,323,216,324,219,324,220,326,223,323,235,337,230,332,229,328,223,323],[257,317,236,329,235,332,239,327,257,317,261,319,262,331,268,336,282,336,288,330,290,323,288,329,281,336,273,337,269,336,262,330,261,318,258,317],[262,311,249,314,239,320,236,324,244,317,254,312,277,311,292,316,312,332,313,331,293,316,277,311,263,311],[255,301,242,308,257,301,279,302,296,309,317,327,300,311,286,304,273,301,256,302],[161,299,171,316,174,318,175,324,173,334,166,346,158,347,168,345,173,334,175,324,174,318,162,300],[439,298,435,304,434,311,431,312,429,308,429,310,433,312,433,316,435,304,439,299],[255,297,242,301,235,306,247,299,255,297,282,298,302,307,316,321,308,311,293,302,282,298,256,297],[274,279,264,284,261,291,243,296,259,291,278,293,303,281,278,293,266,292,262,290,262,287,274,279,281,280,275,280],[144,274,127,281,122,286,128,281,143,275,154,290,151,283,145,277,148,275,158,282,149,275,145,277,143,275,145,274],[233,264,229,266,217,279,213,280,211,277,212,280,207,285,213,280,216,280,229,268,229,266,233,264,248,265,254,268,267,268,273,271,281,268,291,271,301,271,291,271,282,268,273,271,267,268,254,268,248,265,234,264],[221,263,213,265,204,275,202,282,207,294,207,290,202,282,204,276,215,264,219,265,221,263,229,263,222,263],[284,262,282,264,284,262,295,262,299,265,300,264,308,273,314,275,334,288,333,289,334,287,309,273,300,264,299,265,295,262,285,262],[367,260,386,285,386,301,390,304,387,301,386,284,368,261],[454,256,450,259,449,263,450,285,447,290,445,330,452,332,457,337,461,348,462,361,459,373,450,393,445,421,439,438,435,458,432,464,418,477,418,489,415,502,416,510,414,516,415,526,424,534,429,547,437,551,444,558,454,580,480,618,482,624,546,674,545,671,482,623,480,617,454,579,444,557,438,551,429,546,424,533,415,525,414,516,416,510,415,502,418,489,418,477,426,471,434,461,439,438,445,421,450,393,458,376,462,361,461,348,457,336,453,332,445,329,447,291,450,288,449,263,455,256],[99,253,96,260,94,295,96,260,99,254],[418,227,423,233,424,240,422,246,426,259,422,246,424,242,423,230,422,231,419,228],[456,217,451,224,452,234,456,242,454,254,456,242,451,225,457,218],[435,183,433,186,434,191,438,195,444,196,445,195,440,196,433,189,435,184,441,192,435,184],[404,163,410,170,414,199,410,170,405,164],[391,158,396,167,394,181,396,188,394,190,395,191,396,188,398,189,395,187,394,183,396,167,391,159],[155,158,142,165,128,180,112,204,108,217,103,225,109,215,112,205,128,181,144,164,152,159,159,159,156,158],[112,153,115,161,113,163,111,161,112,158,108,163,108,172,111,179,116,178,112,179,108,172,108,164,111,161,113,164,112,172,116,176,112,170,112,167,114,166,113,163,115,161,113,154],[430,148,430,152,435,163,435,179,441,184,452,202,446,211,452,202,449,194,434,176,435,163,430,149],[403,148,399,155,403,161,406,159,405,154,403,153,406,156,404,161,399,155,404,148],[193,145,189,147,179,146,165,156,164,155,169,154,172,150,179,146,189,147,194,145],[113,145,97,159,93,166,91,175,92,188,104,214,98,224,100,231,96,239,95,251,88,266,91,319,95,332,95,371,98,383,101,430,109,473,121,515,126,526,150,559,162,583,185,603,185,607,156,639,130,674,151,646,185,608,186,603,162,582,150,558,125,523,109,473,101,430,98,383,95,371,95,332,91,319,88,266,94,254,95,243,100,231,98,224,104,214,92,187,91,175,97,160,114,145],[214,139,220,143,227,139,235,142,240,141,245,144,247,142,245,144,240,141,235,142,227,139,220,143,215,140],[408,133,407,134,409,137,409,133,414,136,412,137,412,140,420,145,420,149,421,145,412,139,414,136,425,145,426,149,421,140,412,133,409,133],[373,131,379,168,385,179,387,178,379,168,374,131],[114,123,111,126,113,132,129,147,133,141,129,147,119,138,111,126,114,123,120,123,127,127,127,132,121,137,126,134,126,129,128,129,128,127,120,123,115,123],[389,114,387,116,386,115,394,119,405,119,394,119,388,115,395,115,390,114],[380,114,375,117,373,123,380,130,381,141,389,150,393,152,385,146,384,141,381,141,380,129,373,122,379,115],[368,107,366,113,361,117,362,121,366,121,368,119,365,121,361,119,366,113,369,116,373,112,369,116,366,113,369,107],[353,91,354,95,350,98,355,95,362,104,361,108,364,104,362,104,353,92],[339,89,337,91,329,90,327,93,331,96,327,93,329,91,338,91,340,89,346,90,346,94,338,95,337,93,334,95,336,94,342,101,338,96,347,94,348,91,340,89],[167,88,164,95,159,97,156,94,159,98,154,103,151,112,154,104,168,91,167,89],[150,84,149,94,155,99,149,93,149,87,151,86,154,92,153,95,154,94,153,88,150,85],[136,77,133,86,124,86,115,96,115,103,126,113,123,116,110,119,107,122,107,131,114,140,114,143,113,138,107,130,107,123,111,119,124,116,126,113,115,102,115,97,125,86,133,86,136,78],[173,74,168,84,162,87,150,80,156,85,163,87,168,85,173,75],[337,73,333,80,325,79,324,82,335,85,339,83,335,85,329,83,330,80,333,82,335,79,339,81,335,76,338,73],[213,71,211,72,215,71,218,75,227,77,231,80,228,83,222,80,217,80,213,77,214,79,222,80,228,83,233,80,234,81,228,77,219,75,216,71,214,71],[312,65,310,67,311,71,319,71,327,65,318,71,312,71,311,67,315,67,313,66],[294,59,281,66,287,69,292,67,296,62,287,69,282,67,294,59,298,60,301,64,300,67,296,66,301,67,302,64,298,60,295,60],[221,56,211,59,228,56,236,59,241,63,241,65,237,68,233,64,223,60,220,62,215,61,216,62,212,64,209,60,209,63,212,64,223,60,232,64,236,68,241,66,241,63,237,59,222,56],[201,56,195,59,188,69,196,59,202,56,205,58,199,62,196,62,203,61,207,57,205,58,202,56],[263,48,249,65,241,80,249,66,263,49],[232,47,220,50,218,55,220,53,232,53,232,51,236,51,234,50,225,53,219,52,232,47,239,48,246,53,239,48,233,47],[287,42,277,44,269,49,261,57,257,65,258,66,257,64,261,58,270,49,278,44,283,45,284,43,291,42,299,45,300,47,284,48,266,60,260,66,261,67,267,60,285,48,302,47,298,44,288,42],[202,40,193,48,176,70,172,72,170,70,161,70,151,74,146,80,144,87,140,90,136,87,135,90,130,92,126,99,133,90,143,89,146,81,152,74,161,70,170,70,172,72,177,70,193,49,202,41,205,41,212,46,210,43,203,41],[284,37,265,41,252,50,243,44,233,42,213,49,209,55,206,52,207,51,207,55,210,55,215,48,233,42,242,44,248,49,252,50,268,40,284,37,295,38,302,42,306,47,321,51,342,62,349,69,350,75,362,85,369,104,375,110,394,110,404,114,419,128,435,148,436,153,435,147,418,126,405,114,394,110,377,111,369,103,363,88,363,78,358,71,354,69,361,75,363,79,362,84,350,74,349,68,335,57,309,48,298,39,285,37]]};
-  var cv = document.getElementById('holo');
-  if (!cv) return;
-  var ctx = cv.getContext('2d');
-  var W = HOLO.w, H = HOLO.h;
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var R = Math.random;
-  var VERT = '200,230,0';
-  var DUREE_DESSIN = 3;        // secondes pour que tout le portrait se dessine
+  var VERT = '200,230,0', CLAIR = '245,255,170';
+  var T_VOL = 2.5, T_BOOM = 2.6, T_FIN = 3.9;      // fin du vol, explosion, fin de l'effet (secondes)
+  var lance = false;
 
-  // Chaque tracé : points, longueur, moment de départ (de haut en bas, avec un peu de désordre), durée
-  var traces = HOLO.p.map(function (flat) {
-    var pts = [], i, len = 0, cum = [0];
-    for (i = 0; i < flat.length; i += 2) pts.push([flat[i], flat[i + 1]]);
-    for (i = 1; i < pts.length; i++) { len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); cum.push(len); }
-    var my = 0; pts.forEach(function (p) { my += p[1]; }); my /= pts.length;
-    return { pts: pts, cum: cum, len: len, t0: (my / H) * (DUREE_DESSIN - 0.75) + R() * 0.25, dur: Math.min(0.75, 0.25 + len / 700) };
-  }).filter(function (tr) { return tr.len >= 45; });      // moins de détails : on garde les traits qui comptent
+  function ouvrir() { document.dispatchEvent(new Event('orbe:ouvre')); }
 
-  var depart = null, vu = false;
-  var petit = true;     // sur téléphone : le portrait explose à la fin
-  var T_BOOM = DUREE_DESSIN + 0.2, DUREE_BOOM = 1.7, boom = null, parti = false;
-  var grains = [];
-  function preparerGrains() {
-    traces.forEach(function (tr) {
-      for (var i = 0; i < tr.pts.length; i += 2) {
-        var x = tr.pts[i][0], y = tr.pts[i][1];
-        var ang = Math.atan2(y - H * 0.45, x - W / 2) + (R() - 0.5) * 1.1;
-        var v = 90 + R() * 330;
-        grains.push({ x: x, y: y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 40, vie: 0.8 + R() * 0.9, r: 0.8 + R() * 1.6 });
-      }
-    });
-  }
-
-  function pointA(tr, d) {                       // point du tracé à la distance d
-    var c = tr.cum, i = 1;
-    while (i < c.length - 1 && c[i] < d) i++;
-    var a = tr.pts[i - 1], b = tr.pts[i], k = (d - c[i - 1]) / Math.max(1e-6, c[i] - c[i - 1]);
-    return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
-  }
-
-  function exploser(t) {
-    ctx.clearRect(0, 0, W, H);
-    var e = t - boom;
-    ctx.save();
-    var flash = Math.max(0, 1 - e / 0.35);
-    if (flash > 0) {
-      var g0 = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, 260);
-      g0.addColorStop(0, 'rgba(245,255,170,' + (0.8 * flash) + ')'); g0.addColorStop(1, 'rgba(' + VERT + ',0)');
-      ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
-    }
-    ctx.shadowColor = 'rgba(' + VERT + ',0.9)'; ctx.shadowBlur = 8;
-    grains.forEach(function (p) {
-      var a = 1 - e / p.vie;
-      if (a <= 0) return;
-      var k = 1 - Math.exp(-e * 2.2);                 // la poussée ralentit
-      ctx.globalAlpha = a;
-      ctx.fillStyle = 'rgba(' + (R() < 0.15 ? '245,255,170' : VERT) + ',1)';
-      ctx.beginPath(); ctx.arc(p.x + p.vx * k * 0.45, p.y + p.vy * k * 0.45 + 40 * e * e, p.r, 0, 6.2832); ctx.fill();
-    });
-    ctx.restore();
-  }
-
-  function dessiner(t) {
-    ctx.clearRect(0, 0, W, H);
-    var fini = t > DUREE_DESSIN + 0.2;
-    var respire = fini ? 0.5 + 0.5 * Math.sin((t - DUREE_DESSIN) * 1.5) : 1;       // respiration lente
-    var alpha = fini ? 0.72 + 0.28 * respire : 1;
-    var halo = fini ? 5 + 7 * respire : 10;
-    var echelle = fini ? 1 + 0.006 * Math.sin((t - DUREE_DESSIN) * 1.5 - 0.6) : 1;
-    var scintille = fini && R() < 0.02 ? 0.55 : 1;                                   // petit parasite d'hologramme
-    ctx.save();
-    ctx.translate(W / 2, H); ctx.scale(echelle, echelle); ctx.translate(-W / 2, -H);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    // calque fantôme, légèrement décalé
-    for (var pass = 0; pass < 2; pass++) {
-      ctx.save();
-      if (pass === 0) { ctx.translate(fini ? 1.6 * Math.sin(t * 0.9) : 0, 0); ctx.globalAlpha = 0.28 * alpha * scintille; ctx.shadowBlur = 0; ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(' + VERT + ',1)'; }
-      else { ctx.globalAlpha = alpha * scintille; ctx.shadowColor = 'rgba(' + VERT + ',0.95)'; ctx.shadowBlur = halo; ctx.lineWidth = 1.3; ctx.strokeStyle = 'rgba(' + VERT + ',1)'; }
-      traces.forEach(function (tr) {
-        var p = calme ? 1 : Math.min(1, Math.max(0, (t - tr.t0) / tr.dur));
-        if (p <= 0) return;
-        var jusque = tr.len * p;
-        ctx.beginPath(); ctx.moveTo(tr.pts[0][0], tr.pts[0][1]);
-        for (var i = 1; i < tr.pts.length && tr.cum[i] <= jusque; i++) ctx.lineTo(tr.pts[i][0], tr.pts[i][1]);
-        if (p < 1) { var f = pointA(tr, jusque); ctx.lineTo(f[0], f[1]); }
-        ctx.stroke();
-      });
-      ctx.restore();
-    }
-    // les « stylos » : un point lumineux au bout de chaque tracé en cours
-    if (!calme) traces.forEach(function (tr) {
-      var p = (t - tr.t0) / tr.dur;
-      if (p <= 0 || p >= 1) return;
-      var f = pointA(tr, tr.len * p);
-      var g = ctx.createRadialGradient(f[0], f[1], 0, f[0], f[1], 9);
-      g.addColorStop(0, 'rgba(245,255,170,0.95)'); g.addColorStop(0.4, 'rgba(' + VERT + ',0.45)'); g.addColorStop(1, 'rgba(' + VERT + ',0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f[0], f[1], 9, 0, 6.2832); ctx.fill();
-    });
-    ctx.restore();
-  }
-
-  // 15 secondes après l'explosion sans que le visiteur touche à rien : retour tout en haut et rechargement (pas de compte à rebours visible)
+  // 15 secondes sans que le visiteur touche à rien : retour tout en haut et rechargement (pas de compte à rebours visible)
   function armerRecharge() {
     var minuteur;
     var relancer = function () {
       clearTimeout(minuteur);
-      minuteur = setTimeout(function () {
-        window.scrollTo(0, 0);
-        location.reload();
-      }, 15000);
+      minuteur = setTimeout(function () { window.scrollTo(0, 0); location.reload(); }, 15000);
     };
     ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown', 'scroll'].forEach(function (ev) {
       window.addEventListener(ev, relancer, { passive: true });
@@ -119,46 +22,106 @@
     relancer();
   }
 
-  function boucle(now) {
-    if (depart === null) depart = now;
-    var t = (now - depart) / 1000;
-    if (petit && !calme && t > T_BOOM) {
-      if (boom === null) {
-        boom = t; preparerGrains();
-        if (window.Sons && Sons.mystere) Sons.mystere();
-        if (window.Sons && Sons.jouer) Sons.jouer('parlons-en', { volume: 0.45, delai: 0.8 });   // ta voix, en chuchotement, juste après
-        // l'écran descend aussitôt : « Parlons-en » en haut, puis les trois encarts et la signature
-        // le portrait fait partie de la mise en page : l'écran descend tout en bas, « Parlons-en » en haut, la signature collée au pied de page
-        var aller = function (comportement) {
-          window.scrollTo({ top: document.documentElement.scrollHeight - window.innerHeight, behavior: comportement });
-        };
-        setTimeout(function () { aller('smooth'); }, 150);
-        setTimeout(function () { aller('auto'); }, 1500);      // recalage final, au cas où la page aurait bougé
-      }
-      if (t - boom < 1.8) { exploser(t); requestAnimationFrame(boucle); }
-      else { ctx.clearRect(0, 0, W, H); parti = true; cv.parentNode.classList.add('parti'); armerRecharge(); }
-      return;
-    }
-    dessiner(t);
-    if (!calme || t < 0.2) requestAnimationFrame(boucle);
-  }
-
-  // Lancement : quand le visiteur touche la petite lumière finale (main.js envoie l'événement)
-  var lance = false;
   document.addEventListener('holo:start', function () {
     if (lance) return;
     lance = true;
-    cv.parentNode.classList.add('actif');
-    if (calme) { dessiner(DUREE_DESSIN + 1); return; }
-    // Pendant que le portrait se dessine : des chuchotements et des grésillements de glitch
+    var perch = document.querySelector('.ev-perche .perchoir');
+    var esprit = document.querySelector('canvas.esprit');
+    if (calme || !perch) { ouvrir(); armerRecharge(); return; }
+
+    // Calque plein écran
+    var cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';
+    document.body.appendChild(cv);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+
+    var r0 = perch.getBoundingClientRect();
+    var x0 = r0.left + r0.width / 2, y0 = r0.top + r0.height / 2;
+    var cx = W / 2, cy = H * 0.46;
+    var grosMax = Math.hypot(W, H) * 0.62;
+    if (esprit) esprit.style.opacity = '0';           // la vraie lumière cède la place à celle-ci
+
     if (window.Sons) {
-      [0.05, 1.2, 2.3].forEach(function (d) {
+      [0.05, 1.0, 1.8].forEach(function (d) {
         setTimeout(function () { if (Sons.murmure) Sons.murmure({ volume: 0.55, pan: (Math.random() - 0.5) * 1.2 }); }, d * 1000);
       });
-      [0.05, 1.0, 2.0].forEach(function (d) {
+      [0.05, 0.8, 1.6].forEach(function (d) {
         setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 0.8 }); }, d * 1000);
       });
+      setTimeout(function () {
+        if (Sons.mystere) Sons.mystere();
+        if (Sons.jouer) Sons.jouer('parlons-en', { volume: 0.45, delai: 0.8 });
+      }, T_BOOM * 1000);
     }
-    requestAnimationFrame(boucle);
+
+    var grains = [], etincelles = [], depart = null, ouvert = false, fini = false;
+    for (var i = 0; i < 170; i++) {
+      var a = R() * 6.2832, v = 120 + R() * 900;
+      grains.push({ a: a, v: v, vie: 0.7 + R() * 1.0, r: 0.8 + R() * 2.2, clair: R() < 0.25 });
+    }
+
+    function lumiere(x, y, rayon, force, bat) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, rayon * 3.2);
+      g.addColorStop(0, 'rgba(' + CLAIR + ',' + (0.95 * force) + ')');
+      g.addColorStop(0.18, 'rgba(' + VERT + ',' + (0.55 * force) + ')');
+      g.addColorStop(1, 'rgba(' + VERT + ',0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rayon * 3.2, 0, 6.2832); ctx.fill();
+      // les ailes, qui battent de plus en plus vite
+      ctx.save(); ctx.translate(x, y);
+      [-1, 1].forEach(function (s) {
+        ctx.save(); ctx.scale(s, 1); ctx.rotate(-0.5 + 0.55 * Math.sin(bat));
+        ctx.fillStyle = 'rgba(' + CLAIR + ',' + (0.28 * force) + ')';
+        ctx.beginPath(); ctx.ellipse(rayon * 1.5, -rayon * 0.35, rayon * 1.5, rayon * 0.5, 0.2, 0, 6.2832); ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+      ctx.fillStyle = 'rgba(255,255,230,' + force + ')';
+      ctx.beginPath(); ctx.arc(x, y, rayon * 0.5, 0, 6.2832); ctx.fill();
+    }
+
+    function image(now) {
+      if (depart === null) depart = now;
+      var t = (now - depart) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      if (t < T_BOOM) {
+        var p = Math.min(1, t / T_VOL), e = p * p * p;                    // part doucement, fonce à la fin
+        var agit = (6 + 60 * p) * (0.4 + 0.6 * Math.sin(t * 17) * Math.sin(t * 5.3));
+        var x = x0 + (cx - x0) * (1 - Math.pow(1 - p, 2)) + Math.sin(t * 11) * agit + Math.sin(t * 23) * agit * 0.4;
+        var y = y0 + (cy - y0) * (1 - Math.pow(1 - p, 2)) + Math.cos(t * 13) * agit + Math.cos(t * 29) * agit * 0.4;
+        var rayon = 9 + (grosMax - 9) * e;
+        // traînée d'étincelles
+        if (R() < 0.8) etincelles.push({ x: x + (R() - 0.5) * rayon, y: y + (R() - 0.5) * rayon, t: t, r: 0.8 + R() * 1.8 });
+        etincelles = etincelles.filter(function (s) { return t - s.t < 0.7; });
+        etincelles.forEach(function (s) {
+          ctx.globalAlpha = 1 - (t - s.t) / 0.7;
+          ctx.fillStyle = 'rgba(' + CLAIR + ',1)'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        lumiere(x, y, rayon, 1, t * (20 + 70 * p));
+      } else {
+        var e2 = t - T_BOOM;
+        if (!ouvert && e2 > 0.12) { ouvert = true; ouvrir(); }          // pendant le flash, la page se prépare dessous
+        var flash = Math.max(0, 1 - e2 / 0.7);
+        if (flash > 0) { ctx.fillStyle = 'rgba(' + CLAIR + ',' + (0.95 * flash * flash) + ')'; ctx.fillRect(0, 0, W, H); }
+        ctx.save();
+        ctx.shadowColor = 'rgba(' + VERT + ',0.9)'; ctx.shadowBlur = 10;
+        grains.forEach(function (g) {
+          var a = 1 - e2 / g.vie;
+          if (a <= 0) return;
+          var k = 1 - Math.exp(-e2 * 2.4);
+          ctx.globalAlpha = a;
+          ctx.fillStyle = 'rgba(' + (g.clair ? CLAIR : VERT) + ',1)';
+          ctx.beginPath(); ctx.arc(cx + Math.cos(g.a) * g.v * k, cy + Math.sin(g.a) * g.v * k + 60 * e2 * e2, g.r, 0, 6.2832); ctx.fill();
+        });
+        ctx.restore();
+      }
+      if (t < T_FIN) requestAnimationFrame(image);
+      else { cv.remove(); if (!fini) { fini = true; armerRecharge(); } }
+    }
+    requestAnimationFrame(image);
   });
 })();

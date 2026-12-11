@@ -349,15 +349,21 @@
         scene.classList.remove('vue');     // rejoue au retour
       }
     }, { threshold: [0, 0.55] }).observe(scene);
-    ev.addEventListener('click', function () {
+    var ouvrir = function () {
+      if (!joindre.hidden) return;
       document.documentElement.classList.add('contact-ouvert');
       joindre.hidden = false;
+      // tout en bas : « Parlons-en » en haut, la signature juste au-dessus du pied de page
+      var bas = function (comportement) { window.scrollTo({ top: document.documentElement.scrollHeight - window.innerHeight, behavior: comportement }); };
+      bas('auto');
+      setTimeout(function () { bas('auto'); }, 600);
+    };
+    document.addEventListener('orbe:ouvre', ouvrir);       // envoyé par holo.js en plein flash de l'explosion
+    ev.addEventListener('click', function () {
       ev.setAttribute('aria-expanded', 'true');
-      document.dispatchEvent(new Event('holo:start'));   // le portrait se dessine
+      document.dispatchEvent(new Event('holo:start'));     // la lumière fonce vers l'écran et explose
       vibre();
       if (window.Sons) Sons.jouer('scan', { volume: 0.5, echo: true });   // un son de transfert, un peu alien
-      var y = joindre.getBoundingClientRect().top + window.scrollY - 40;
-      window.scrollTo({ top: y, behavior: calme ? 'auto' : 'smooth' });
     });
   }
 
