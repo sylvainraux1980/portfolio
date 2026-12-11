@@ -213,6 +213,7 @@
       var texte = (sc.querySelector('.sc-h') || {}).textContent + ' ' + (sc.querySelector('.sc-p') || {}).textContent;
       var mots = texte.split(/\s+/).filter(Boolean).length;
       var duree = Math.round((mots / 3.3 + 2.5) * 0.3 * 10) / 10;
+      if (sc.querySelector('.recherche')) duree = Math.max(duree, 9);   // la scène de la requête attend que tout soit tapé
       verrou = { scene: sc, limite: limiteDe(sc) };
       sc.style.setProperty('--lecture', duree + 's');
       sc.classList.add('lecture');
