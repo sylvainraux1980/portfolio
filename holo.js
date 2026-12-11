@@ -111,14 +111,9 @@
         boom = t; preparerGrains();
         if (window.Sons && Sons.mystere) Sons.mystere();
         // l'écran descend aussitôt : « Parlons-en » en haut, puis les trois encarts et la signature
-        // le portrait quitte la page (il reste affiché par-dessus le temps de l'explosion) : la mise en page se cale
-        // pour que « Parlons-en », les trois encarts et la signature remplissent l'écran, le pied de page juste dessous
-        var h = cv.parentNode, r = h.getBoundingClientRect();
-        h.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:5;pointer-events:none';
-        var cible = document.getElementById('joindre'), pied = document.querySelector('.footer');
-        cible.style.minHeight = Math.max(0, window.innerHeight - (pied ? pied.offsetHeight : 0)) + 'px';
+        // le portrait fait partie de la mise en page : l'écran descend tout en bas, « Parlons-en » en haut, la signature collée au pied de page
         var aller = function (comportement) {
-          window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY, behavior: comportement });
+          window.scrollTo({ top: document.documentElement.scrollHeight - window.innerHeight, behavior: comportement });
         };
         setTimeout(function () { aller('smooth'); }, 150);
         setTimeout(function () { aller('auto'); }, 1500);      // recalage final, au cas où la page aurait bougé
