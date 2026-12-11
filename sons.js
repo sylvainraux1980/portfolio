@@ -222,6 +222,26 @@ window.Sons = (function () {
     }
   }
 
+  // Disparition du portrait : rien d'explosif, un souffle grave qui s'ouvre puis quelques notes cristallines qui s'éteignent
+  function mystere() {
+    if (!ctx || !bruit) return;
+    var t = ctx.currentTime + 0.02;
+    var s = ctx.createBufferSource(); s.buffer = bruit;
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
+    bp.frequency.setValueAtTime(260, t); bp.frequency.exponentialRampToValueAtTime(1500, t + 1.4);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16, t + 0.35); g.gain.linearRampToValueAtTime(0, t + 1.6);
+    s.connect(bp); bp.connect(g); g.connect(maitre); g.connect(echo);
+    s.start(t, Math.random()); s.stop(t + 1.7);
+    [[196, 0], [293.66, 0.07], [1174.66, 0.18], [1567.98, 0.34], [2349.3, 0.52]].forEach(function (n, k) {
+      var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = n[0];
+      var e = ctx.createGain(), v = (k < 2 ? 0.07 : 0.028), d = n[1] + t;
+      e.gain.setValueAtTime(0, d); e.gain.linearRampToValueAtTime(v, d + 0.12); e.gain.setTargetAtTime(0, d + 0.2, 0.45);
+      o.connect(e); e.connect(maitre); e.connect(echo);
+      o.start(d); o.stop(d + 2.4);
+    });
+  }
+
   // Numérotation : dix chiffres tapés très vite, avec les tonalités du clavier téléphonique (deux notes par touche).
   // Plus discret que la vibration.
   var DTMF = { '0': [941, 1336], '1': [697, 1209], '2': [697, 1336], '3': [697, 1477], '4': [770, 1209],
@@ -510,5 +530,5 @@ window.Sons = (function () {
     }, { passive: true });
   });
 
-  return { deverrouiller: deverrouiller, jouer: jouer, boucle: boucle, eclosion: eclosion, souffle: souffle, murmure: murmure, ambiance: ambiance, coeur: coeur, gresille: gresille, numerotation: numerotation, troisCoups: troisCoups };
+  return { deverrouiller: deverrouiller, jouer: jouer, boucle: boucle, eclosion: eclosion, souffle: souffle, murmure: murmure, mystere: mystere, ambiance: ambiance, coeur: coeur, gresille: gresille, numerotation: numerotation, troisCoups: troisCoups };
 })();

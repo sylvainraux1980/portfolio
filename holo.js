@@ -18,11 +18,11 @@
     for (i = 1; i < pts.length; i++) { len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); cum.push(len); }
     var my = 0; pts.forEach(function (p) { my += p[1]; }); my /= pts.length;
     return { pts: pts, cum: cum, len: len, t0: (my / H) * (DUREE_DESSIN - 1.6) + R() * 0.7, dur: Math.min(1.6, 0.35 + len / 260) };
-  });
+  }).filter(function (tr) { return tr.len >= 70; });      // moins de détails : on garde les traits qui comptent
 
   var depart = null, vu = false;
   var petit = window.matchMedia('(max-width:768px)').matches;     // sur téléphone : le portrait explose à la fin
-  var T_BOOM = DUREE_DESSIN + 2.2, DUREE_BOOM = 1.7, boom = null, parti = false;
+  var T_BOOM = DUREE_DESSIN + 0.35, DUREE_BOOM = 1.7, boom = null, parti = false;
   var grains = [];
   function preparerGrains() {
     traces.forEach(function (tr) {
@@ -109,9 +109,15 @@
     if (petit && !calme && t > T_BOOM) {
       if (boom === null) {
         boom = t; preparerGrains();
-        if (window.Sons && Sons.souffle) Sons.souffle(0.5);
-        // l'écran descend tout en bas : « Parlons-en », le CV, le téléphone, l'e-mail
-        setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }, 650);
+        if (window.Sons && Sons.mystere) Sons.mystere();
+        // l'écran descend aussitôt : « Parlons-en » en haut, puis les trois encarts et la signature
+        var cible = document.querySelector('#joindre .instinct');
+        var aller = function (comportement) {
+          var y = cible.getBoundingClientRect().top + window.scrollY - 64;
+          window.scrollTo({ top: y, behavior: comportement });
+        };
+        setTimeout(function () { aller('smooth'); }, 150);
+        setTimeout(function () { aller('auto'); }, 1500);      // recalage final, au cas où la page aurait bougé
       }
       if (t - boom < 1.8) { exploser(t); requestAnimationFrame(boucle); }
       else { ctx.clearRect(0, 0, W, H); parti = true; cv.parentNode.classList.add('parti'); }
@@ -128,6 +134,15 @@
     lance = true;
     cv.parentNode.classList.add('actif');
     if (calme) { dessiner(DUREE_DESSIN + 1); return; }
+    // Pendant que le portrait se dessine : des chuchotements et des grésillements de glitch
+    if (window.Sons) {
+      [0.4, 1.7, 3.0, 4.4, 5.8].forEach(function (d) {
+        setTimeout(function () { if (Sons.murmure) Sons.murmure({ volume: 0.55, pan: (Math.random() - 0.5) * 1.2 }); }, d * 1000);
+      });
+      [0.2, 1.5, 2.8, 4.1, 5.4, 6.7].forEach(function (d) {
+        setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 0.35 }); }, d * 1000);
+      });
+    }
     requestAnimationFrame(boucle);
   });
 })();
