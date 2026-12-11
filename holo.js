@@ -139,7 +139,7 @@
         setTimeout(function () { if (Sons.murmure) Sons.murmure({ volume: 0.55, pan: (Math.random() - 0.5) * 1.2 }); }, d * 1000);
       });
       [0.05, 0.7, 1.35].forEach(function (d) {
-        setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 0.35 }); }, d * 1000);
+        setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 1.6 }); }, d * 1000);
       });
     }
     requestAnimationFrame(boucle);
