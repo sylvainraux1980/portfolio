@@ -179,6 +179,11 @@
         .btn-download svg { width: 16px; height: 16px; fill: currentColor; }
         .btn-center { text-align: center; }
 
+        .sub-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin: 2.5rem 0 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.6rem; }
+        .badge-dev { display: inline-block; background: var(--cyan); color: var(--dark); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 999px; margin-bottom: 0.8rem; }
+        .work-card .card-img-wrapper { max-height: 340px; }
+        #code .row > [class*="col-"] > .work-card { height: 100%; margin-bottom: 0; }
+
         /* TABLES */
         .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .planning-table {
@@ -289,12 +294,12 @@
 <nav class="nav-dots" aria-label="Navigation sections">
     <button class="nav-dot active" data-label="Accueil" onclick="scrollToSection('hero')"></button>
     <button class="nav-dot" data-label="CV Vidéo" onclick="scrollToSection('cv-video')"></button>
+    <button class="nav-dot" data-label="Le code" onclick="scrollToSection('code')"></button>
     <button class="nav-dot" data-label="L'œil" onclick="scrollToSection('oeil')"></button>
     <button class="nav-dot" data-label="La plume" onclick="scrollToSection('plume')"></button>
     <button class="nav-dot" data-label="La stratégie" onclick="scrollToSection('strategie')"></button>
     <button class="nav-dot" data-label="La voix" onclick="scrollToSection('voix')"></button>
     <button class="nav-dot" data-label="L'écran" onclick="scrollToSection('ecran')"></button>
-    <button class="nav-dot" data-label="La machine" onclick="scrollToSection('machine')"></button>
 </nav>
 
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
@@ -451,13 +456,189 @@
     </div>
 </section>
 
-<div class="transition-block"><p class="transition-text">« Tout a commencé par un œil derrière un objectif… »</p></div>
+<div class="transition-block"><p class="transition-text">« Aujourd'hui, je construis aussi mes propres outils… »</p></div>
 
-<!-- ═══════════════════════════ CHAPITRE 1 — L'ŒIL ═══════════════════════════ -->
-<section class="section section-dark" id="oeil">
+<!-- ═══════════════════════════ CHAPITRE 1 — LE CODE ═══════════════════════════ -->
+<section class="section section-dark" id="code">
     <div class="container">
         <div class="reveal">
             <p class="chapter-label">Chapitre 1</p>
+            <h2 class="chapter-title">Le code</h2>
+            <p class="chapter-intro">Je ne suis pas développeur de formation, je suis rédacteur et créatif. Mais avec l'IA comme équipe technique, je conçois et mets en ligne des sites, des applications et des jeux. Je dirige, je décide, je teste, je corrige. Tout ce qui suit est en ligne et se visite.</p>
+        </div>
+
+        <!-- Promenade commentée : projet local -->
+        <div class="row g-4 align-items-center mb-4">
+            <div class="col-lg-7 reveal">
+                <div class="work-card mb-0">
+                    <div class="card-img-wrapper" onclick="openLightbox('assets/code-promenade.jpg')">
+                        <img src="assets/code-promenade.jpg" alt="Les secrets de Paray-le-Monial" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 reveal">
+                <span class="badge-dev">En cours de développement</span>
+                <p class="card-tag">Projet local · Paray-le-Monial</p>
+                <h3 class="card-title" style="color:var(--white); font-size:1.8rem;">Les secrets de Paray-le-Monial</h3>
+                <p class="card-text mb-3" style="font-size:1rem;">Des balades audio racontées par une voix d'ici, pour faire découvrir le patrimoine de la ville aux habitants comme aux visiteurs. Je conçois les parcours, j'écris et j'enregistre les commentaires, et je développe l'application. Un projet né ici, pensé pour la ville.</p>
+                <a href="https://promenade-commentee.vercel.app" target="_blank" rel="noopener" class="btn-download">
+                    <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
+                    Découvrir le site
+                </a>
+            </div>
+        </div>
+
+        <!-- Sites -->
+        <p class="sub-label reveal">Sites</p>
+        <div class="row g-4">
+            <div class="col-md-6 reveal">
+                <div class="work-card">
+                    <div class="card-img-wrapper" onclick="openLightbox('assets/code-centenaire.jpg')">
+                        <img src="assets/code-centenaire.jpg" alt="Site du centenaire de l'ES Toulon" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <p class="card-tag">Site événementiel · Toulon-sur-Arroux</p>
+                        <h3 class="card-title">100 ans de l'ES Toulon</h3>
+                        <p class="card-text">Site du centenaire d'un club de football : programme, sponsors, réservation, envoi de photos, quiz, avec un espace d'administration pour le club.</p>
+                        <div class="btn-center">
+                            <a href="https://centenaire-es-toulon.vercel.app" target="_blank" rel="noopener" class="btn-download">
+                                <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
+                                Visiter le site
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 reveal">
+                <div class="work-card">
+                    <div class="card-img-wrapper" onclick="openLightbox('assets/code-drimtec.jpg')">
+                        <img src="assets/code-drimtec.jpg" alt="Boutique Drimtec" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <p class="card-tag">E-commerce · Shopify</p>
+                        <h3 class="card-title">Drimtec.com</h3>
+                        <p class="card-text">Création complète d'un site e-commerce Shopify : webmastering selon cahier des charges, template Warehouse, fiches produits, intégration et administration du site.</p>
+                        <div class="btn-center">
+                            <a href="https://drimtec.com" target="_blank" rel="noopener" class="btn-download">
+                                <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
+                                Visiter le site
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 reveal">
+                <div class="work-card">
+                    <div class="card-body">
+                        <p class="card-tag">Storytelling · Vente de sites web</p>
+                        <h3 class="card-title">Le site à 300 € : une page de vente qui raconte une histoire</h3>
+                        <p class="card-text">Ma page de vente pour proposer un site vitrine aux artisans et commerçants locaux. Plutôt qu'une liste d'arguments, elle embarque le visiteur dans une histoire et lui fait essayer une démo. De la rédaction, de la mise en scène et du code, réunis dans un seul outil de vente.</p>
+                        <div class="btn-center">
+                            <a href="https://site-300-seven.vercel.app" target="_blank" rel="noopener" class="btn-download">
+                                <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
+                                Découvrir l'histoire
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jeux et applications -->
+        <p class="sub-label reveal mt-4">Jeux et applications</p>
+        <div class="row g-4">
+            <div class="col-md-4 reveal">
+                <div class="work-card">
+                    <div class="card-img-wrapper" onclick="openLightbox('assets/code-triple-sept.jpg')">
+                        <img src="assets/code-triple-sept.jpg" alt="Triple Sept" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <p class="card-tag">Jeu vidéo · Godot</p>
+                        <h3 class="card-title">Triple Sept</h3>
+                        <p class="card-text">Jeu de tir à couvert pour smartphone, style manga, dans un casino qui tourne mal. Scénario, direction artistique et programmation avec Godot.</p>
+                        <div class="btn-center">
+                            <a href="https://triple-sept.vercel.app" target="_blank" rel="noopener" class="btn-download">
+                                <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
+                                Jouer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="work-card">
+                    <div class="card-img-wrapper" onclick="openLightbox('assets/code-game-up.jpg')">
+                        <img src="assets/code-game-up.jpg" alt="Game Up Your Mind" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <p class="card-tag">Jeu éducatif</p>
+                        <h3 class="card-title">Game Up Your Mind</h3>
+                        <p class="card-text">Des jeux pour réviser en s'amusant, dans un univers spatial. Premier jeu : les verbes irréguliers anglais. D'autres arrivent.</p>
+                        <div class="btn-center">
+                            <a href="https://game-up-your-mind.vercel.app" target="_blank" rel="noopener" class="btn-download">
+                                <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
+                                Jouer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal">
+                <div class="work-card">
+                    <div class="card-img-wrapper" onclick="openLightbox('assets/code-ppc.jpg')">
+                        <img src="assets/code-ppc.jpg" alt="Paray Poker Club" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <p class="card-tag">Application web · Club local</p>
+                        <h3 class="card-title">Paray Poker Club</h3>
+                        <p class="card-text">Gestion complète des tournois d'un club : console de l'organisateur, écran public, espace membres, classement et soirées. Offerte au club.</p>
+                        <div class="btn-center">
+                            <a href="https://ppc-poker.vercel.app" target="_blank" rel="noopener" class="btn-download">
+                                <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
+                                Voir l'application
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Automatisation (ex chapitre La machine) -->
+        <p class="sub-label reveal mt-5">Automatisation et IA</p>
+        <div class="row align-items-center">
+            <div class="col-lg-7 reveal">
+                <div class="work-card">
+                    <div class="card-img-wrapper" onclick="openLightbox('assets/n8n.jpg')">
+                        <img src="assets/n8n.jpg" alt="Pipeline n8n" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 reveal">
+                <div class="card-body">
+                    <p class="card-tag">Automatisation — n8n · VPS · WordPress</p>
+                    <h3 class="card-title" style="color:var(--white);">Pipeline IA de publication automatisée</h3>
+                    <div class="mt-3">
+                        <div class="n8n-step"><span class="n8n-step-num">1</span><div class="n8n-step-text"><strong>Déclenchement</strong> : Le pipeline se lance automatiquement chaque jour via un cron job sur le VPS.</div></div>
+                        <div class="n8n-step"><span class="n8n-step-num">2</span><div class="n8n-step-text"><strong>Recherche de sujets</strong> : Identification automatique de thématiques SEO pertinentes et tendances du moment.</div></div>
+                        <div class="n8n-step"><span class="n8n-step-num">3</span><div class="n8n-step-text"><strong>Rédaction IA</strong> : Génération du contenu via intelligence artificielle, structuré et optimisé.</div></div>
+                        <div class="n8n-step"><span class="n8n-step-num">4</span><div class="n8n-step-text"><strong>Optimisation SEO</strong> : Balisage, mots-clés, méta-descriptions, structuration Hn.</div></div>
+                        <div class="n8n-step"><span class="n8n-step-num">5</span><div class="n8n-step-text"><strong>Publication</strong> : Mise en forme et publication automatique sur WordPress.</div></div>
+                    </div>
+             
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="transition-block"><p class="transition-text">« Mais tout a commencé par un œil derrière un objectif… »</p></div>
+
+<!-- ═══════════════════════════ CHAPITRE 2 — L'ŒIL ═══════════════════════════ -->
+<section class="section section-dark" id="oeil">
+    <div class="container">
+        <div class="reveal">
+            <p class="chapter-label">Chapitre 2</p>
             <h2 class="chapter-title">L'œil</h2>
             <p class="chapter-intro">Avant d'écrire, j'ai appris à voir. Diplômé en photographie et en graphisme, je compose avant de rédiger. Voici ce que mon œil a produit : des affiches événementielles aux toiles acryliques, en passant par la direction artistique.</p>
         </div>
@@ -513,30 +694,6 @@
             </div>
             <div class="col-md-6 reveal">
                 <div class="work-card">
-                    <div class="card-img-wrapper" onclick="openLightbox('assets/img113.jpg')">
-                        <img src="assets/img113.jpg" alt="Les cheveux en bataille" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-tag">Création personnelle</p>
-                        <h3 class="card-title">« Les cheveux en bataille »</h3>
-                        <p class="card-text">Photomontage jouant sur l'expression française avec un crâne chauve transformé en champ de bataille. Quand le graphisme rencontre l'humour.</p>
-                    </div>
-                </div>
-            </div>
-              <div class="col-md-6 reveal">
-                <div class="work-card">
-                    <div class="card-img-wrapper" onclick="openLightbox('assets/img104.jpg')">
-                        <img src="assets/img104.jpg" alt="Alfred Hitchcoq" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-tag">Création personnelle</p>
-                        <h3 class="card-title">« Alfred Hitchcoq »</h3>
-                        <p class="card-text">Photomontage et jeu de mots : quand le maître du suspense rencontre la basse-cour. L'humour au service du graphisme.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 reveal">
-                <div class="work-card">
                     <div class="card-img-wrapper" onclick="openLightbox('assets/img137.jpg')">
                         <img src="assets/img137.jpg" alt="Croquis" loading="lazy">
                     </div>
@@ -585,7 +742,7 @@
 <section class="section section-alt" id="plume">
     <div class="container">
         <div class="reveal">
-            <p class="chapter-label">Chapitre 2</p>
+            <p class="chapter-label">Chapitre 3</p>
             <h2 class="chapter-title">La plume</h2>
             <p class="chapter-intro">Rédacteur web depuis près d'une décennie, j'écris pour informer, convaincre et référencer. Du correspondant local de presse au contenu SEO optimisé, chaque mot trouve sa place.</p>
         </div>
@@ -603,7 +760,6 @@
                     </div>
                 </div>
             </div>
-            <!-- Indeed -->
             <div class="col-md-6 reveal">
                 <div class="work-card card-clickable" onclick="openModal('modal-indeed')">
                     <div class="card-body">
@@ -612,47 +768,11 @@
                         <p class="card-text">Article long format optimisé SEO pour Indeed France. Sujet de niche exigeant recherche approfondie et vulgarisation pour un public large. Rédaction selon cahier des charges strict.</p>
                     </div>
                 </div>
-            </div>
-            <!-- AR Factory -->
-            <div class="col-md-6 reveal">
                 <div class="work-card card-clickable" onclick="openModal('modal-arfactory')">
                     <div class="card-body">
                         <p class="card-tag">Contenu marketing — AR Factory</p>
                         <h3 class="card-title">Rédaction selon cahier des charges</h3>
                         <p class="card-text">Contenu marketing rédigé pour AR Factory. Respect du brief, du tone of voice et de la ligne éditoriale. Adapter sa plume au client, pas l'inverse.</p>
-                    </div>
-                </div>
-            </div>
-            <!-- Carte Expertbanque.fr désactivée : site inaccessible
-            <div class="col-md-6 reveal">
-                <div class="work-card">
-                    <div class="card-body">
-                        <p class="card-tag">Site éditorial — WordPress</p>
-                        <h3 class="card-title">Expertbanque.fr</h3>
-                        <p class="card-text">Création complète d'un site de contenu finance : architecture, rédaction de ~150 articles SEO, template Newspaper, webmastering WordPress, stratégie de backlinks et affiliations.</p>
-                        <div class="btn-center">
-                            <a href="https://expertbanque.fr" target="_blank" class="btn-download">
-                                <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
-                                Visiter le site
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            -->
-            <!-- Drimtec -->
-            <div class="col-md-6 reveal">
-                <div class="work-card">
-                    <div class="card-body">
-                        <p class="card-tag">E-commerce — Shopify</p>
-                        <h3 class="card-title">Drimtec.com</h3>
-                        <p class="card-text">Création complète d'un site e-commerce Shopify : webmastering selon cahier des charges, template Warehouse, fiches produits, intégration et administration du site.</p>
-                        <div class="btn-center">
-                            <a href="https://drimtec.com" target="_blank" class="btn-download">
-                                <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
-                                Visiter le site
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -666,7 +786,7 @@
 <section class="section section-dark" id="strategie">
     <div class="container">
         <div class="reveal">
-            <p class="chapter-label">Chapitre 3</p>
+            <p class="chapter-label">Chapitre 4</p>
             <h2 class="chapter-title">La stratégie</h2>
             <p class="chapter-intro">Communiquer ne s'improvise pas. Planning éditorial, stratégie de contenu, marketing relationnel : voici les coulisses de la mécanique.</p>
         </div>
@@ -750,24 +870,6 @@
                 </div>
             </div>
 
-            <!-- Proposition commerciale Groupe Vernay -->
-        <div style="margin-top: 3rem;">
-    <div class="col-md-12 reveal">
-        <div class="work-card">
-            <div class="card-body">
-                <h3 class="card-title">Proposition commerciale — Groupe Vernay</h3>
-                <p class="card-text">Audit digital complet, stratégie SEO locale, plan de contenu multi-entités, calendrier éditorial et chiffrage. Document conçu intégralement avec l'assistance de l'IA (Claude, Anthropic).</p>
-                <div class="btn-center">
-                    <a href="proposition_commerciale_groupe_vernay.html" target="_blank" class="btn-download" style="display: inline-flex;">
-                        <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
-                        Consulter en ligne
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
         </div>
     </div>
 </section>
@@ -778,7 +880,7 @@
 <section class="section section-alt" id="voix">
     <div class="container">
         <div class="reveal">
-            <p class="chapter-label">Chapitre 4</p>
+            <p class="chapter-label">Chapitre 5</p>
             <h2 class="chapter-title">La voix qui porte</h2>
             <p class="chapter-intro">Newsletters, e-books, lead magnets et c'est le contenu qui arrive directement dans la boîte mail. Du copywriting qui convertit.</p>
         </div>
@@ -795,6 +897,12 @@
                     <img src="assets/newsletter-juin.jpg" alt="Newsletter All Clad Juin" loading="lazy">
                 </a>
                 <p class="text-center mt-2" style="font-size:0.8rem; color:var(--text-muted);">Juin — Apéritifs d'été</p>
+                <div class="btn-center">
+                    <a href="https://481i9.r.bh.d.sendibt3.com/mk/mr/qbM8xJeRkCdOowdQ831J-jGHWNNjPmifdiJgbmRTDMAg9xNXp_Obm14y3kbc1Z-0JKYumBmet1maIbB_fZjgql-CAPsEj0TYcqNYRp6Y0iVD1T-bXb3dasJW8TNUSWemMyrxmp97CA" target="_blank" class="btn-download">
+                        <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/><path d="M5 5v14h14v-7h-2v5H7V7h5V5H5z"/></svg>
+                        Cliquez pour découvrir la newsletter
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -825,7 +933,7 @@
 <section class="section section-dark" id="ecran">
     <div class="container">
         <div class="reveal">
-            <p class="chapter-label">Chapitre 5</p>
+            <p class="chapter-label">Chapitre 6</p>
             <h2 class="chapter-title">L'écran</h2>
             <p class="chapter-intro">Devant et derrière la caméra. Voix off, cuisine en direct, montage, sous-titres, vidéo promotionnelle. Je gère la chaîne complète, de la prise de vue au rendu final.</p>
         </div>
@@ -864,42 +972,6 @@
                         <h3 class="card-title">Promo produit</h3>
                         <p class="card-text">Vidéo promotionnelle produit. Réalisation et montage orientés conversion. Ou quand la vidéo devient outil de vente.</p>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="transition-block"><p class="transition-text">« Reste à connecter tout ça… intelligemment. »</p></div>
-
-<!-- ═══════════════════════════ CHAPITRE 6 — LA MACHINE ═══════════════════════════ -->
-<section class="section section-alt" id="machine">
-    <div class="container">
-        <div class="reveal">
-            <p class="chapter-label">Chapitre 6</p>
-            <h2 class="chapter-title">La machine</h2>
-            <p class="chapter-intro">L'IA générative, je ne me contente pas de l'utiliser : je la pilote. Pipelines d'automatisation, agents IA chaînés, publication autonome.</p>
-        </div>
-        <div class="row align-items-center">
-            <div class="col-lg-7 reveal">
-                <div class="work-card">
-                    <div class="card-img-wrapper" onclick="openLightbox('assets/n8n.jpg')">
-                        <img src="assets/n8n.jpg" alt="Pipeline n8n" loading="lazy">
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-5 reveal">
-                <div class="card-body">
-                    <p class="card-tag">Automatisation — n8n · VPS · WordPress</p>
-                    <h3 class="card-title" style="color:var(--white);">Pipeline IA de publication automatisée</h3>
-                    <div class="mt-3">
-                        <div class="n8n-step"><span class="n8n-step-num">1</span><div class="n8n-step-text"><strong>Déclenchement</strong> : Le pipeline se lance automatiquement chaque jour via un cron job sur le VPS.</div></div>
-                        <div class="n8n-step"><span class="n8n-step-num">2</span><div class="n8n-step-text"><strong>Recherche de sujets</strong> : Identification automatique de thématiques SEO pertinentes et tendances du moment.</div></div>
-                        <div class="n8n-step"><span class="n8n-step-num">3</span><div class="n8n-step-text"><strong>Rédaction IA</strong> : Génération du contenu via intelligence artificielle, structuré et optimisé.</div></div>
-                        <div class="n8n-step"><span class="n8n-step-num">4</span><div class="n8n-step-text"><strong>Optimisation SEO</strong> : Balisage, mots-clés, méta-descriptions, structuration Hn.</div></div>
-                        <div class="n8n-step"><span class="n8n-step-num">5</span><div class="n8n-step-text"><strong>Publication</strong> : Mise en forme et publication automatique sur WordPress.</div></div>
-                    </div>
-             
                 </div>
             </div>
         </div>
@@ -968,7 +1040,7 @@ const dots = document.querySelectorAll('.nav-dot');
 const sectionObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            const map = { 'hero':0,'cv-video':1,'oeil':2,'plume':3,'strategie':4,'voix':5,'ecran':6,'machine':7 };
+            const map = { 'hero':0,'cv-video':1,'code':2,'oeil':3,'plume':4,'strategie':5,'voix':6,'ecran':7 };
             dots.forEach(d => d.classList.remove('active'));
             if (map[entry.target.id] !== undefined) dots[map[entry.target.id]].classList.add('active');
         }
