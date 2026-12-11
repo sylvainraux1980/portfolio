@@ -126,6 +126,7 @@
       if (boom === null) {
         boom = t; preparerGrains();
         if (window.Sons && Sons.mystere) Sons.mystere();
+        if (window.Sons && Sons.jouer) Sons.jouer('parlons-en', { volume: 0.45, delai: 0.8 });   // ta voix, en chuchotement, juste après
         // l'écran descend aussitôt : « Parlons-en » en haut, puis les trois encarts et la signature
         // le portrait fait partie de la mise en page : l'écran descend tout en bas, « Parlons-en » en haut, la signature collée au pied de page
         var aller = function (comportement) {

@@ -3,7 +3,7 @@
 // Fichiers : Freesound, licence CC0 (liste dans le README). Le son d'éclosion et les souffles
 // sont fabriqués ici même (synthèse douce), pour rester dans une ambiance feutrée.
 window.Sons = (function () {
-  var FICHIERS = ['tic-tac', 'vibration', 'wiz', 'touche-1', 'touche-2', 'touche-3', 'touche-4', 'entree', 'musique', 'gouttes', 'pluie', 'baton-pluie', 'pluie-fond', 'scan'];
+  var FICHIERS = ['tic-tac', 'vibration', 'wiz', 'touche-1', 'touche-2', 'touche-3', 'touche-4', 'entree', 'musique', 'gouttes', 'pluie', 'baton-pluie', 'pluie-fond', 'scan', 'parlons-en'];
   var ctx = null, maitre = null, echo = null, bruit = null;
   var tampons = {}, boucles = {}, voulues = {};
   var muet = false;
