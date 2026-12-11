@@ -387,8 +387,9 @@
     });
   }
   if (fleche) {
-    var majFleche = function () { fleche.classList.toggle('visible', window.scrollY > 600); };
+    var majFleche = function () { fleche.classList.toggle('visible', document.documentElement.classList.contains('contact-ouvert') && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 60); };
     window.addEventListener('scroll', majFleche, { passive: true });
+    document.addEventListener('orbe:ouvre', function () { setTimeout(majFleche, 900); });
     majFleche();
   }
 })();
