@@ -21,6 +21,34 @@
   remiseAZero();
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 
+  // ---------- Premier écran : le texte naît mot à mot (flou qui se précise), comme l'ouverture ----------
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0;
+    var decouper = function (parent) {
+      Array.prototype.slice.call(parent.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var morceaux = n.textContent.split(/([ \t\n]+)/), frag = document.createDocumentFragment();
+          morceaux.forEach(function (m) {
+            if (!m) return;
+            if (/^[ \t\n]+$/.test(m)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span');
+            s.className = 'hm'; s.textContent = m; s.style.setProperty('--i', i++);
+            frag.appendChild(s);
+          });
+          parent.replaceChild(frag, n);
+        } else if (n.nodeType === 1) decouper(n);
+      });
+    };
+    var debut = 1;
+    Array.prototype.forEach.call(document.querySelectorAll('#hero .hero-t'), function (el) {
+      i = 0; decouper(el);
+      el.classList.add('mots');
+      el.style.setProperty('--d', debut + 's');
+      debut += i * 0.16 + 0.6;
+    });
+  })();
+
   // ---------- Ouverture : « Écoutez. » seul, puis « Cette lumière a des choses à vous dire. » ----------
   // Chaque texte naît mot à mot, reste un instant ; le premier s'efface avant le second,
   // puis tout s'efface en douceur et l'orbe apparaît (événement « intro:fin »).

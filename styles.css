@@ -346,3 +346,10 @@ html.histoire-lancee .sortie{opacity:0;visibility:hidden;pointer-events:none;tra
 .mob{display:none}.nb{white-space:nowrap}
 .signature a{white-space:nowrap}
 @media (max-width:640px){.mob{display:inline}.signature a{display:inline-block}}
+
+/* Premier écran : apparition mot à mot */
+.hero-t.mots{transform:none}
+#hero.actif .hero-t.mots{transition:none}
+.hero-t .hm{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(10px) scale(1.05)}
+#hero.actif .hero-t .hm{opacity:1;filter:none;transform:none;transition:opacity 1.2s ease calc(var(--d) + var(--i) * 160ms),filter 1.5s ease calc(var(--d) + var(--i) * 160ms),transform 1.5s cubic-bezier(.2,.7,.2,1) calc(var(--d) + var(--i) * 160ms)}
+#hero.actif.rejoue .hero-t .hm{transition-delay:calc((var(--d) + var(--i) * 160ms) * .3)}
