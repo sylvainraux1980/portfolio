@@ -321,3 +321,5 @@ html:not(.contact-ouvert) .footer{display:none}
 @media (max-width:640px){.ev-t{font-size:34px}}
 .signature{margin:34px 0 0;color:var(--discret);font-size:15px;text-align:center}
 .signature a{color:var(--cyan)}
+.sortie{transition:opacity 1.6s ease,visibility 0s linear 0s}
+html.histoire-lancee .sortie{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.6s ease,visibility 0s linear 1.6s}

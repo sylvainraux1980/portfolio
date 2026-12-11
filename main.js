@@ -16,6 +16,7 @@
     if (start) start.checked = false;
     if (reveal) reveal.checked = false;
     if (hero) hero.classList.remove('actif', 'rejoue');
+    document.documentElement.classList.remove('histoire-lancee');
   }
   remiseAZero();
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
@@ -80,6 +81,7 @@
     start.addEventListener('change', function () {
       if (!start.checked) return;
       vibre();
+      document.documentElement.classList.add('histoire-lancee');   // le message de sortie s'efface en fondu
       hero.classList.add('actif');
     });
   }
