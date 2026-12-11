@@ -9,7 +9,7 @@
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var R = Math.random;
   var VERT = '200,230,0';
-  var DUREE_DESSIN = 7.5;        // secondes pour que tout le portrait se dessine
+  var DUREE_DESSIN = 2;        // secondes pour que tout le portrait se dessine
 
   // Chaque tracé : points, longueur, moment de départ (de haut en bas, avec un peu de désordre), durée
   var traces = HOLO.p.map(function (flat) {
@@ -17,12 +17,12 @@
     for (i = 0; i < flat.length; i += 2) pts.push([flat[i], flat[i + 1]]);
     for (i = 1; i < pts.length; i++) { len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); cum.push(len); }
     var my = 0; pts.forEach(function (p) { my += p[1]; }); my /= pts.length;
-    return { pts: pts, cum: cum, len: len, t0: (my / H) * (DUREE_DESSIN - 1.6) + R() * 0.7, dur: Math.min(1.6, 0.35 + len / 260) };
-  }).filter(function (tr) { return tr.len >= 70; });      // moins de détails : on garde les traits qui comptent
+    return { pts: pts, cum: cum, len: len, t0: (my / H) * (DUREE_DESSIN - 0.75) + R() * 0.25, dur: Math.min(0.75, 0.25 + len / 700) };
+  }).filter(function (tr) { return tr.len >= 130; });      // moins de détails : on garde les traits qui comptent
 
   var depart = null, vu = false;
   var petit = window.matchMedia('(max-width:768px)').matches;     // sur téléphone : le portrait explose à la fin
-  var T_BOOM = DUREE_DESSIN + 0.35, DUREE_BOOM = 1.7, boom = null, parti = false;
+  var T_BOOM = DUREE_DESSIN + 0.2, DUREE_BOOM = 1.7, boom = null, parti = false;
   var grains = [];
   function preparerGrains() {
     traces.forEach(function (tr) {
@@ -111,10 +111,14 @@
         boom = t; preparerGrains();
         if (window.Sons && Sons.mystere) Sons.mystere();
         // l'écran descend aussitôt : « Parlons-en » en haut, puis les trois encarts et la signature
-        var cible = document.querySelector('#joindre .instinct');
+        // le portrait quitte la page (il reste affiché par-dessus le temps de l'explosion) : la mise en page se cale
+        // pour que « Parlons-en », les trois encarts et la signature remplissent l'écran, le pied de page juste dessous
+        var h = cv.parentNode, r = h.getBoundingClientRect();
+        h.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:5;pointer-events:none';
+        var cible = document.getElementById('joindre'), pied = document.querySelector('.footer');
+        cible.style.minHeight = Math.max(0, window.innerHeight - (pied ? pied.offsetHeight : 0)) + 'px';
         var aller = function (comportement) {
-          var y = cible.getBoundingClientRect().top + window.scrollY - 64;
-          window.scrollTo({ top: y, behavior: comportement });
+          window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY, behavior: comportement });
         };
         setTimeout(function () { aller('smooth'); }, 150);
         setTimeout(function () { aller('auto'); }, 1500);      // recalage final, au cas où la page aurait bougé
@@ -136,10 +140,10 @@
     if (calme) { dessiner(DUREE_DESSIN + 1); return; }
     // Pendant que le portrait se dessine : des chuchotements et des grésillements de glitch
     if (window.Sons) {
-      [0.4, 1.7, 3.0, 4.4, 5.8].forEach(function (d) {
+      [0.05, 0.8, 1.5].forEach(function (d) {
         setTimeout(function () { if (Sons.murmure) Sons.murmure({ volume: 0.55, pan: (Math.random() - 0.5) * 1.2 }); }, d * 1000);
       });
-      [0.2, 1.5, 2.8, 4.1, 5.4, 6.7].forEach(function (d) {
+      [0.05, 0.7, 1.35].forEach(function (d) {
         setTimeout(function () { if (Sons.gresille) Sons.gresille({ volume: 0.35 }); }, d * 1000);
       });
     }
